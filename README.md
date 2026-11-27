@@ -1,1 +1,1 @@
-# CS212_Community_Garden_Planner
+Put labeled screenshots here.
