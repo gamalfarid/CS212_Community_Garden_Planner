@@ -1,1 +1,0 @@
-Put labeled screenshots here.
