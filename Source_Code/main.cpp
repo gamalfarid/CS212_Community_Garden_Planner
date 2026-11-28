@@ -182,9 +182,9 @@ void showPlots()
     while (temp != NULL)
     {
         cout << "ID: " << temp->id
-             << " | Owner: " << temp->owner
-             << " | Crop: " << temp->crop
-             << " | Area: " << temp->area << endl;
+            << " | Owner: " << temp->owner
+            << " | Crop: " << temp->crop
+            << " | Area: " << temp->area << endl;
         count++;
         temp = temp->next;
     }
@@ -310,7 +310,7 @@ void preorder(BSTNode *node)
 // ==========================================
 void clearScreen()
 {
-    for (int i = 0; i < 40; i++)
+    for (int i = 0; i < 5; i++)
     {
         cout << "\n";
     }
