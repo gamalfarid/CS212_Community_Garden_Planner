@@ -1,0 +1,54 @@
+CS212 – Project #76 (Community Garden Planner)
+TEST CASES & SAMPLE INPUT SCRIPT
+==============================================
+
+1. EMPTY STRUCTURE TESTS (Run immediately after starting program)
+-----------------------------------------------------------------
+- Choose 2  -> Expected: "No plots available" / empty list message
+- Choose 6  -> Expected: "Queue is empty" / underflow message
+- Choose 9  -> Expected: "Stack is empty" / underflow message
+- Choose 11 -> Enter ID: 100 -> Expected: "Plot not found"
+- Choose 12 -> Expected: "BST is empty"
+- Choose 13 -> Expected: "List is empty" / nothing to sort
+
+2. INVALID INPUT & VALIDATION TESTS
+-----------------------------------
+- Menu choice: abc  -> Expected: Safe recovery, prints "Invalid choice", menu repeats
+- Menu choice: 99   -> Expected: Prints "Invalid choice", menu repeats
+- Choose 1 (Add Plot): ID = -5 -> Expected: Rejected (ID must be positive)
+- Choose 1 (Add Plot): ID = 10, Owner = Ali, Crop = Mint, Area = -10 -> Expected: Rejected (Area must be positive)
+- Choose 5 (Add Watering Task): Plot ID = 999 -> Expected: Rejected (Plot ID does not exist)
+- Choose 8 (Add Harvest Log): Plot ID = 999 -> Expected: Rejected (Plot ID does not exist)
+
+3. NORMAL & INTEGRATION SCENARIO 1 (Full Lifecycle)
+---------------------------------------------------
+- Choose 1: ID=20, Owner=Sara, Crop=Tomato, Area=40
+- Choose 1: ID=10, Owner=Omar, Crop=Mint, Area=15
+- Choose 1: ID=30, Owner=Mona, Crop=Basil, Area=25
+- Choose 1: ID=20, Owner=Test, Crop=Corn, Area=10 -> Expected: Rejected (Duplicate ID)
+- Choose 2 -> Expected: Shows 3 plots (20, 10, 30), Total = 3
+- Choose 3: ID=10, New Crop=Pepper, New Area=18
+- Choose 11: ID=10 -> Expected: Found in BST with Crop=Pepper, Area=18 (confirms sync!)
+
+4. QUEUE (FIFO) & STACK (LIFO) WORKFLOW
+---------------------------------------
+- Choose 5: Plot ID=20, Note=Morning_Water
+- Choose 5: Plot ID=10, Note=Evening_Water
+- Choose 7 -> Expected: Front is Plot 20; Queue size = 2
+- Choose 6 -> Expected: Completes Plot 20 FIRST (FIFO)
+- Choose 6 -> Expected: Completes Plot 10 SECOND (FIFO), queue resets to empty
+- Choose 8: Plot ID=20, Crop=Tomato, Kg=12
+- Choose 8: Plot ID=30, Crop=Basil, Kg=5
+- Choose 10 -> Expected: Top is Plot 30 (5kg); Stack size = 2
+- Choose 9 -> Expected: Undoes Plot 30 FIRST (LIFO)
+
+5. BST TRAVERSALS, SORTING & SYNCHRONIZED DELETION
+--------------------------------------------------
+- Choose 12 -> Expected:
+    Inorder (sorted by ID): 10, 20, 30
+    Preorder (root first):  20, 10, 30
+- Choose 13 -> Expected: Plots sorted ascending by Area -> 18 (ID 10), 25 (ID 30), 40 (ID 20)
+- Choose 4: Delete ID=20 (root with 2 children in BST + head/node in Linked List)
+- Choose 11: Search ID=20 -> Expected: Plot not found
+- Choose 2 -> Expected: Only Plots 10 and 30 remain, Total = 2
+- Choose 0 -> Expected: Safe exit
