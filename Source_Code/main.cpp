@@ -213,22 +213,76 @@ int queueSize()
 
 void enqueue(int plotId, string note)
 {
-    // TODO (Member 2): add watering task to rear of queue q (handle full queue)
+    if (plotId <= 0)
+    {
+        cout << "Invalid Plot ID\n";
+        return;
+    }
+    if (note == "")
+    {
+        cout << "Invalid note: cannot be empty.\n";
+        return;
+    }
+    if (!checkPlot(plotId))
+    {
+        cout << "Plot not found\n";
+        return;
+    }
+    if (isQueueFull())
+    {
+        cout << "Queue is Full (Overflow)\n";
+        return;
+    }
+    if (front == -1)
+    {
+        front = 0;
+    }
+    rear++;
+    q[rear].plotId = plotId;
+    q[rear].note = note;
+    cout << "Watering task added successfully.\n";
 }
 
 void dequeue()
 {
-    // TODO (Member 2): remove and print front watering task from queue q (handle empty & reset when empty)
+    if (isQueueEmpty())
+    {
+        cout << "Queue is Empty (Underflow)\n";
+        return;
+    }
+    cout << "Completed watering task - Plot ID: " << q[front].plotId
+        << ", Note: " << q[front].note << endl;
+    front++;
+    if (front > rear)
+    {
+        front = rear = -1;
+    }
 }
 
 void frontQueue()
 {
-    // TODO (Member 2): print front task without removing it (handle empty queue)
+    if (isQueueEmpty())
+    {
+        cout << "Queue is Empty\n";
+        return;
+    }
+    cout << "Next watering task - Plot ID: " << q[front].plotId
+        << ", Note: " << q[front].note << endl;
 }
 
 void showQueue()
 {
-    // TODO (Member 2): display all tasks in queue q and current size
+    if (isQueueEmpty())
+    {
+        cout << "Queue is Empty\n";
+        return;
+    }
+    cout << "Watering Tasks (Size: " << queueSize() << "):\n";
+    for (int i = front; i <= rear; i++)
+    {
+        cout << (i - front + 1) << ". Plot ID: " << q[i].plotId
+            << ", Note: " << q[i].note << endl;
+    }
 }
 
 // ==========================================
@@ -274,35 +328,197 @@ void showStack()
 // ==========================================
 BSTNode *insertBST(BSTNode *node, int id, string owner, string crop, int area)
 {
-    // TODO (Member 4): insert plot into BST by id using new (no duplicate ids)
+    if (id <= 0 || area <= 0)
+    {
+        cout << "Invalid input: ID and area must be positive." << endl;
+        return node;
+    }
+
+    if (owner == "" || crop == "")
+    {
+        cout << "Invalid input: owner and crop cannot be empty." << endl;
+        return node;
+    }
+
+    if (node == NULL)
+    {
+        BSTNode *newNode = new BSTNode;
+        newNode->id = id;
+        newNode->owner = owner;
+        newNode->crop = crop;
+        newNode->area = area;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+
+    if (id < node->id)
+    {
+        node->left = insertBST(node->left, id, owner, crop, area);
+    }
+    else if (id > node->id)
+    {
+        node->right = insertBST(node->right, id, owner, crop, area);
+    }
+    else
+    {
+        cout << "Plot ID already exists." << endl;
+    }
+
     return node;
 }
 
 BSTNode *searchBST(BSTNode *node, int id)
 {
-    // TODO (Member 4): search for plot by id in BST and return pointer or NULL
-    return NULL;
+    if (node == NULL)
+    {
+        return NULL;
+    }
+
+    if (node->id == id)
+    {
+        return node;
+    }
+
+    if (id < node->id)
+    {
+        return searchBST(node->left, id);
+    }
+    else
+    {
+        return searchBST(node->right, id);
+    }
 }
 
 void updateBST(BSTNode *node, int id, string newCrop, int newArea)
 {
-    // TODO (Member 4): search for id in BST and update its crop and area
+    if (node == NULL)
+    {
+        cout << "BST is empty." << endl;
+        return;
+    }
+
+    if (newCrop == "" || newArea <= 0)
+    {
+        cout << "Invalid input: crop cannot be empty and area must be positive." << endl;
+        return;
+    }
+
+    BSTNode *target = searchBST(node, id);
+
+    if (target == NULL)
+    {
+        cout << "Plot not found." << endl;
+        return;
+    }
+
+    target->crop = newCrop;
+    target->area = newArea;
+    cout << "Plot updated in BST successfully." << endl;
 }
 
 BSTNode *deleteBST(BSTNode *node, int id)
 {
-    // TODO (Member 4): delete plot by id from BST (handle 0, 1, and 2 children)
+    if (node == NULL)
+    {
+        if (root == NULL)
+        {
+            cout << "BST is empty." << endl;
+        }
+        else
+        {
+            cout << "Plot not found." << endl;
+        }
+        return NULL;
+    }
+
+    if (id < node->id)
+    {
+        node->left = deleteBST(node->left, id);
+    }
+    else if (id > node->id)
+    {
+        node->right = deleteBST(node->right, id);
+    }
+    else
+    {
+        // Case 1: No left child
+        if (node->left == NULL)
+        {
+            BSTNode *temp = node->right;
+            delete node;
+            return temp;
+        }
+
+        // Case 2: No right child
+        if (node->right == NULL)
+        {
+            BSTNode *temp = node->left;
+            delete node;
+            return temp;
+        }
+
+        // Case 3: Two children
+        BSTNode *succ = node->right;
+        while (succ != NULL && succ->left != NULL)
+        {
+            succ = succ->left;
+        }
+
+        node->id = succ->id;
+        node->owner = succ->owner;
+        node->crop = succ->crop;
+        node->area = succ->area;
+
+        node->right = deleteBST(node->right, succ->id);
+    }
+
     return node;
 }
 
 void inorder(BSTNode *node)
 {
-    // TODO (Member 4): print BST inorder (Left, Root, Right)
+    if (root == NULL)
+    {
+        cout << "BST is empty." << endl;
+        return;
+    }
+
+    if (node == NULL)
+    {
+        return;
+    }
+
+    inorder(node->left);
+
+    cout << "ID: " << node->id
+        << " | Owner: " << node->owner
+        << " | Crop: " << node->crop
+        << " | Area: " << node->area << endl;
+
+    inorder(node->right);
 }
 
 void preorder(BSTNode *node)
 {
-    // TODO (Member 4): print BST preorder (Root, Left, Right)
+    if (root == NULL)
+    {
+        cout << "BST is empty." << endl;
+        return;
+    }
+
+    if (node == NULL)
+    {
+        return;
+    }
+
+    cout << "ID: " << node->id
+        << " | Owner: " << node->owner
+        << " | Crop: " << node->crop
+        << " | Area: " << node->area << endl;
+
+    preorder(node->left);
+    preorder(node->right);
 }
 
 // ==========================================
@@ -332,6 +548,15 @@ void freeList()
         temp = nextNode;
     }
     head = NULL;
+}
+
+void freeBST(BSTNode *node)
+{
+    if (node == NULL)
+        return;
+    freeBST(node->left);
+    freeBST(node->right);
+    delete node;
 }
 
 void sortPlots()
@@ -569,8 +794,15 @@ int main()
 
         case 7:
             cout << "--- Watering Tasks ---\n";
-            frontQueue();
-            showQueue();
+            if (isQueueEmpty())
+            {
+                cout << "Queue is Empty.\n";
+            }
+            else
+            {
+                frontQueue();
+                showQueue();
+            }
             break;
 
         case 8:
@@ -617,8 +849,15 @@ int main()
 
         case 10:
             cout << "--- Harvest Logs ---\n";
-            peekStack();
-            showStack();
+            if (isStackEmpty())
+            {
+                cout << "Stack is Empty.\n";
+            }
+            else
+            {
+                peekStack();
+                showStack();
+            }
             break;
 
         case 11:
@@ -673,6 +912,8 @@ int main()
 
         case 0:
             freeList();
+            freeBST(root);
+            root = NULL;
             cout << "Exiting program...\n";
             break;
 
