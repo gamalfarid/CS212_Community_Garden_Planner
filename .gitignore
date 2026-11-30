@@ -1,8 +1,10 @@
-# Compiled C++ binaries
+.vs/
+x64/
+Debug/
+Release/
 *.exe
-*.out
+*.obj
 *.o
-
-# OS clutter
-.DS_Store
-Thumbs.db
+*.pdb
+*.ilk
+*.user
