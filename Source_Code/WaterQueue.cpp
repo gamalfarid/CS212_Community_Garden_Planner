@@ -1,30 +1,53 @@
-bool isQueueEmpty() {
+#include <iostream>
+#include <string>
+#include "WaterQueue.h"
+#include "PlotList.h"
+using namespace std;
+
+// ==========================================
+// Member 2: Queue (FIFO)
+// ==========================================
+bool isQueueEmpty()
+{
     return (front == -1 || front > rear);
 }
 
-bool isQueueFull() {
+bool isQueueFull()
+{
     return (rear == MAX - 1);
 }
 
-int queueSize() {
-    if (isQueueEmpty()) return 0;
+int queueSize()
+{
+    if (isQueueEmpty())
+        return 0;
     return (rear - front + 1);
 }
 
-void enqueue(int plotId, string note) {
-    if (plotId <= 0) {
+void enqueue(int plotId, string note)
+{
+    if (plotId <= 0)
+    {
         cout << "Invalid Plot ID\n";
         return;
     }
-    if (!checkPlot(plotId)) {
+    if (note == "")
+    {
+        cout << "Invalid note: cannot be empty.\n";
+        return;
+    }
+    if (!checkPlot(plotId))
+    {
         cout << "Plot not found\n";
         return;
     }
-    if (isQueueFull()) {
+    if (isQueueFull())
+    {
         cout << "Queue is Full (Overflow)\n";
         return;
     }
-    if (front == -1) {
+    if (front == -1)
+    {
         front = 0;
     }
     rear++;
@@ -33,36 +56,44 @@ void enqueue(int plotId, string note) {
     cout << "Watering task added successfully.\n";
 }
 
-void dequeue() {
-    if (isQueueEmpty()) {
+void dequeue()
+{
+    if (isQueueEmpty())
+    {
         cout << "Queue is Empty (Underflow)\n";
         return;
     }
     cout << "Completed watering task - Plot ID: " << q[front].plotId
-         << ", Note: " << q[front].note << endl;
+        << ", Note: " << q[front].note << endl;
     front++;
-    if (front > rear) {
+    if (front > rear)
+    {
         front = rear = -1;
     }
 }
 
-void frontQueue() {
-    if (isQueueEmpty()) {
+void frontQueue()
+{
+    if (isQueueEmpty())
+    {
         cout << "Queue is Empty\n";
         return;
     }
     cout << "Next watering task - Plot ID: " << q[front].plotId
-         << ", Note: " << q[front].note << endl;
+        << ", Note: " << q[front].note << endl;
 }
 
-void showQueue() {
-    if (isQueueEmpty()) {
+void showQueue()
+{
+    if (isQueueEmpty())
+    {
         cout << "Queue is Empty\n";
         return;
     }
     cout << "Watering Tasks (Size: " << queueSize() << "):\n";
-    for (int i = front; i <= rear; i++) {
+    for (int i = front; i <= rear; i++)
+    {
         cout << (i - front + 1) << ". Plot ID: " << q[i].plotId
-             << ", Note: " << q[i].note << endl;
+            << ", Note: " << q[i].note << endl;
     }
 }
