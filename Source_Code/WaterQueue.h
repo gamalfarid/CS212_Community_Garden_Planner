@@ -10,5 +10,6 @@ void enqueue(int plotId, std::string note);
 void dequeue();
 void frontQueue();
 void showQueue();
+void removeTasksByPlot(int plotId);
 
 #endif
