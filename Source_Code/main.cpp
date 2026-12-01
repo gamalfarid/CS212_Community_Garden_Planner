@@ -193,6 +193,7 @@ int main()
             }
             deletePlot(id);
             root = deleteBST(root, id);
+            removeTasksByPlot(id);
             break;
 
         case 5:
