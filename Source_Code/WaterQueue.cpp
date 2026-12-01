@@ -97,3 +97,35 @@ void showQueue()
             << ", Note: " << q[i].note << endl;
     }
 }
+
+void removeTasksByPlot(int plotId)
+{
+    if (isQueueEmpty())
+    {
+        return;
+    }
+    int newRear = front - 1;
+    int removed = 0;
+    for (int i = front; i <= rear; i++)
+    {
+        if (q[i].plotId != plotId)
+        {
+            newRear++;
+            q[newRear].plotId = q[i].plotId;
+            q[newRear].note = q[i].note;
+        }
+        else
+        {
+            removed++;
+        }
+    }
+    rear = newRear;
+    if (front > rear)
+    {
+        front = rear = -1;
+    }
+    if (removed > 0)
+    {
+        cout << "Removed " << removed << " watering task(s) for Plot ID: " << plotId << endl;
+    }
+}
