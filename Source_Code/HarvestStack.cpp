@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include "HarvestStack.h"
+#include "PlotList.h"
 using namespace std;
 
 // ==========================================
@@ -23,20 +24,65 @@ int stackSize()
 
 void push(int plotId, string crop, int kg)
 {
-    // TODO (Member 3): add harvest log to top of stack st (handle full stack)
+    if (plotId <= 0 || kg <= 0 || crop == "")
+    {
+        cout << "Invalid harvest data." << endl;
+        return;
+    }
+    if (!checkPlot(plotId))
+    {
+        cout << "Plot ID not found." << endl;
+        return;
+    }
+    if (isStackFull())
+    {
+        cout << "Stack is Full (Overflow)" << endl;
+        return;
+    }
+    top++;
+    st[top].plotId = plotId;
+    st[top].crop = crop;
+    st[top].kg = kg;
+    cout << "Harvest log added successfully." << endl;
 }
 
 void pop()
 {
-    // TODO (Member 3): remove and print top harvest log (undo) from stack st (handle empty stack)
+    if (isStackEmpty())
+    {
+        cout << "Stack is Empty (Underflow)" << endl;
+        return;
+    }
+    cout << "Undone harvest - Plot ID: " << st[top].plotId
+        << ", Crop: " << st[top].crop
+        << ", Weight: " << st[top].kg << " kg" << endl;
+    top--;
 }
 
 void peekStack()
 {
-    // TODO (Member 3): print top harvest log without removing it (handle empty stack)
+    if (isStackEmpty())
+    {
+        cout << "Stack is Empty" << endl;
+        return;
+    }
+    cout << "Latest harvest - Plot ID: " << st[top].plotId
+        << ", Crop: " << st[top].crop
+        << ", Weight: " << st[top].kg << " kg" << endl;
 }
 
 void showStack()
 {
-    // TODO (Member 3): display all harvest logs from top to 0 and current size
+    if (isStackEmpty())
+    {
+        cout << "Stack is Empty" << endl;
+        return;
+    }
+    cout << "Harvest Logs (Size: " << stackSize() << "):" << endl;
+    for (int i = top; i >= 0; i--)
+    {
+        cout << "Plot ID: " << st[i].plotId
+            << ", Crop: " << st[i].crop
+            << ", Weight: " << st[i].kg << " kg" << endl;
+    }
 }
