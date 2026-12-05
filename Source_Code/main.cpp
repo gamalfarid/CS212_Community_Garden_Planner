@@ -18,34 +18,33 @@ void clearScreen()
 
 void pauseScreen()
 {
-    cout << "\nPress Enter to return to the menu...";
-    cin.get();
+    cout << "press enter to continue...";
+    cin.ignore();
 }
 
 void freeList()
 {
-    PlotNode *temp = head;
-    while (temp != NULL)
+    while (head != NULL)
     {
-        PlotNode *nextNode = temp->next;
+        PlotNode *temp = head;
+        head = head->next;
         delete temp;
-        temp = nextNode;
     }
-    head = NULL;
 }
 
 void freeBST(BSTNode *node)
 {
-    if (node == NULL)
-        return;
-    freeBST(node->left);
-    freeBST(node->right);
-    delete node;
+    if (node != NULL)
+    {
+        freeBST(node->left);
+        freeBST(node->right);
+        delete node;
+    }
 }
 
 int main()
 {
-    int ch;
+    int choice;
     do
     {
         clearScreen();
@@ -65,13 +64,13 @@ int main()
         cout << "13. Sort Plots by Area\n";
         cout << "0. Exit\n";
         cout << "Enter choice: ";
-        cin >> ch;
+        cin >> choice;
 
         if (cin.fail())
         {
             cin.clear();
             cin.ignore(1000, '\n');
-            ch = -1;
+            choice = -1;
         }
         else
         {
@@ -84,7 +83,7 @@ int main()
         string owner, crop, note;
         BSTNode *found;
 
-        switch (ch)
+        switch (choice)
         {
         case 1:
             cout << "--- Add Plot ---\n";
@@ -93,6 +92,7 @@ int main()
             if (cin.fail() || id <= 0)
             {
                 cin.clear();
+
                 cin.ignore(1000, '\n');
                 cout << "Invalid ID.\n";
                 break;
@@ -357,12 +357,12 @@ int main()
             cout << "Invalid choice. Please try again.\n";
         }
 
-        if (ch != 0)
+        if (choice != 0)
         {
             pauseScreen();
         }
 
-    } while (ch != 0);
+    } while (choice != 0);
 
     return 0;
 }
