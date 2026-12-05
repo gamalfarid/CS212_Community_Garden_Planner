@@ -15,3 +15,4 @@ Fill "Actual Result" and "Pass/Fail" after running the test yourself.
 | 7 | Boundary | Complete the only task, then show | Add plot 5 and one task, then: 6, 7 | Task completed, then Queue is Empty. | Task completed, then Queue is Empty. | Pass |
 | 8 | Boundary | Add task number 51 | Add plot 5, add 50 tasks, then add one more | Queue is Full (Overflow) | Queue is Full (Overflow) | Pass |
 | 9 | Limitation | Full linear queue after one dequeue | After 50 tasks: 6, then add one more | Queue is Full (Overflow). Space is reused only after the queue becomes empty. | Queue is Full (Overflow). Space is reused only after the queue becomes empty. | Pass |
+| 10 | Integration | Delete plot removes its watering tasks | Add plot 5 & task, then: 4, 5 | Removed 1 watering task(s) for Plot ID: 5 | Removed 1 watering task(s) for Plot ID: 5 | Pass |
