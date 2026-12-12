@@ -14,7 +14,7 @@ A console-based, menu-driven C++ application for managing community garden plots
 ## Project Structure
 
 - `Source_Code/` — C++ header (`.h`) and implementation (`.cpp`) files
-- `Report/` — Final project report (`CS212_Project76_Report_Final.docx` / PDF)
+- `Report/` — Final project report (`CS212_Project76_Report.docx` / PDF)
 - `Screenshots/` — Labeled execution screenshots (`01a` – `05b`)
 - `Tests/` — Module test documentation and integration test cases (`test_cases.txt`)
 - `build.bat` — Windows build-and-run helper script
@@ -41,8 +41,8 @@ A console-based, menu-driven C++ application for managing community garden plots
 - A C++11 (or newer) compiler such as **MinGW-w64 (`g++`)** on Windows, **GCC/Clang** on Linux/macOS, or **Microsoft Visual Studio**.
 - Clone or download the repository:
   ```bash
-  git clone [https://github.com/gamalfarid/CS212_Community_Garden_Planner.git](https://github.com/gamalfarid/CS212_Community_Garden_Planner.git)
-  cd CS212_Community_Garden_Planner
+  git clone https://github.com/gamalfarid/CS212_Community_Garden_Planner.git
+cd CS212_Community_Garden_Planner
   ```
 
 ### 2. Compile & Run (Windows – Recommended)
